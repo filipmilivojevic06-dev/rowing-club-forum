@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-body: var(--font-body);
+  --font-heading: var(--font-heading);
+  --color-brand-50: #fbeeee;
+  --color-brand-100: #f6dcdb;
+  --color-brand-200: #eec3c2;
+  --color-brand-300: #e2a3a3;
+  --color-brand-400: #d17b7d;
+  --color-brand-500: #c05a5e;
+  --color-brand-600: #b04851;
+  --color-brand-700: #953b43;
+  --color-brand-800: #78313a;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  letter-spacing: 0.01em;
+}
+
+.page-background {
+  background-color: #faf6f2;
+  background-image: url("/background.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+}
