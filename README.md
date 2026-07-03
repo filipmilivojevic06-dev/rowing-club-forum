@@ -2,9 +2,13 @@
 
 A members-only forum for the club: people register, an admin approves or rejects
 each account, and approved members get access to an anonymous discussion forum
-with polls/voting, plus an admin-authored announcements page. Posts, comments and
-votes are anonymous to other members; the admin can trace authorship for a
-specific item via the Moderation page (for handling abuse), by ID.
+with polls/voting, plus an admin-authored announcements page and a Lost & Found
+board. Posts, comments and votes are anonymous to other members; the admin can
+trace authorship for a specific item via the Moderation page (for handling
+abuse), by ID. Lost & Found is the one exception to anonymity — posts there
+show the reporter's name and email so items can actually be reunited with
+their owner. Lost & Found photos are stored as bytes directly in Postgres
+(no external file storage/API keys needed), capped at 5MB per image.
 
 Stack: Next.js (App Router) + TypeScript + Tailwind, Prisma + PostgreSQL, custom
 JWT-cookie auth (bcrypt + jose).
@@ -61,6 +65,8 @@ seeded admin (`ADMIN_EMAIL` / `ADMIN_PASSWORD` from `.env`) at `/admin` to appro
    - Set these Environment Variables in the Vercel project settings:
      - `DATABASE_URL` — the Neon connection string
      - `SESSION_SECRET` — a fresh random secret (don't reuse the local dev one)
+     - `NEXT_PUBLIC_SITE_URL` — the live URL (e.g. `https://your-app.vercel.app`), used
+       for social share previews
    - Deploy. Vercel runs `prisma generate` automatically via the `postinstall`
      hook Prisma adds to `package.json`.
    - Future schema changes: run `npx prisma migrate dev --name <change>` locally

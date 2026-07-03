@@ -14,6 +14,10 @@
   --color-brand-800: #78313a;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 h1,
 h2,
 h3 {
@@ -21,11 +25,35 @@ h3 {
   letter-spacing: 0.01em;
 }
 
+a,
+button {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    opacity 150ms ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--color-brand-200);
+  color: var(--color-brand-800);
+}
+
 .page-background {
   background-color: #faf6f2;
+}
+
+.page-background-image {
   background-image: url("/background.png");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center top;
-  background-attachment: fixed;
 }

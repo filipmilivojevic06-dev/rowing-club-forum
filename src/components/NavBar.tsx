@@ -23,6 +23,9 @@ export default async function NavBar() {
               <Link href="/announcements" className="text-brand-100 hover:text-white">
                 Obaveštenja
               </Link>
+              <Link href="/lost-found" className="text-brand-100 hover:text-white">
+                Izgubljeno i nađeno
+              </Link>
               {user.role === "ADMIN" && (
                 <Link href="/admin" className="text-brand-100 hover:text-white">
                   Administracija

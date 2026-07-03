@@ -33,3 +33,16 @@ export const announcementSchema = z.object({
   title: z.string().trim().min(3, "Naslov mora imati najmanje 3 karaktera.").max(150),
   body: z.string().trim().min(1, "Obaveštenje ne može biti prazno.").max(10_000),
 });
+
+export const lostFoundItemSchema = z.object({
+  type: z.enum(["LOST", "FOUND"]),
+  title: z.string().trim().min(3, "Naslov mora imati najmanje 3 karaktera.").max(150),
+  description: z.string().trim().min(1, "Opis ne može biti prazan.").max(3_000),
+});
+
+export const lostFoundCommentSchema = z.object({
+  body: z.string().trim().min(1, "Komentar ne može biti prazan.").max(3_000),
+});
+
+export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+export const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];

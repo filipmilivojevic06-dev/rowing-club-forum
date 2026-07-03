@@ -26,6 +26,16 @@ enum PostType {
   ANNOUNCEMENT
 }
 
+enum LostFoundType {
+  LOST
+  FOUND
+}
+
+enum LostFoundStatus {
+  OPEN
+  RESOLVED
+}
+
 model User {
   id           String     @id @default(cuid())
   name         String
@@ -35,10 +45,12 @@ model User {
   status       UserStatus @default(PENDING)
   createdAt    DateTime   @default(now())
 
-  posts    Post[]
-  comments Comment[]
-  polls    Poll[]
-  votes    Vote[]
+  posts             Post[]
+  comments          Comment[]
+  polls             Poll[]
+  votes             Vote[]
+  lostFoundItems    LostFoundItem[]
+  lostFoundComments LostFoundComment[]
 }
 
 model Post {
@@ -103,4 +115,36 @@ model Vote {
 
   @@unique([userId, optionId])
   @@index([pollId, userId])
+}
+
+// Lost & Found posts show the reporter's real identity (name/email) — unlike the
+// rest of the forum, which is anonymous — because reuniting an item with its
+// owner requires being able to contact them.
+model LostFoundItem {
+  id          String          @id @default(cuid())
+  type        LostFoundType
+  title       String
+  description String
+  imageData   Bytes
+  imageType   String
+  status      LostFoundStatus @default(OPEN)
+  authorId    String
+  author      User            @relation(fields: [authorId], references: [id])
+  createdAt   DateTime        @default(now())
+
+  comments LostFoundComment[]
+
+  @@index([status, createdAt])
+}
+
+model LostFoundComment {
+  id        String        @id @default(cuid())
+  itemId    String
+  item      LostFoundItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User          @relation(fields: [authorId], references: [id])
+  body      String
+  createdAt DateTime      @default(now())
+
+  @@index([itemId, createdAt])
 }
